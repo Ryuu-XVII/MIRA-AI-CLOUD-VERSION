@@ -10,33 +10,128 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ArchivesRouteImport } from './routes/archives'
+import { Route as CognitionRouteImport } from './routes/cognition'
+import { Route as HistoryRouteImport } from './routes/history'
+import { Route as MappingRouteImport } from './routes/mapping'
+import { Route as SanctumRouteImport } from './routes/sanctum'
+import { Route as SystemRouteImport } from './routes/system'
+import { Route as TerminalRouteImport } from './routes/terminal'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ArchivesRoute = ArchivesRouteImport.update({
+  id: '/archives',
+  path: '/archives',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CognitionRoute = CognitionRouteImport.update({
+  id: '/cognition',
+  path: '/cognition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HistoryRoute = HistoryRouteImport.update({
+  id: '/history',
+  path: '/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MappingRoute = MappingRouteImport.update({
+  id: '/mapping',
+  path: '/mapping',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SanctumRoute = SanctumRouteImport.update({
+  id: '/sanctum',
+  path: '/sanctum',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SystemRoute = SystemRouteImport.update({
+  id: '/system',
+  path: '/system',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminalRoute = TerminalRouteImport.update({
+  id: '/terminal',
+  path: '/terminal',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/cognition': typeof CognitionRoute
+  '/history': typeof HistoryRoute
+  '/mapping': typeof MappingRoute
+  '/sanctum': typeof SanctumRoute
+  '/system': typeof SystemRoute
+  '/terminal': typeof TerminalRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/cognition': typeof CognitionRoute
+  '/history': typeof HistoryRoute
+  '/mapping': typeof MappingRoute
+  '/sanctum': typeof SanctumRoute
+  '/system': typeof SystemRoute
+  '/terminal': typeof TerminalRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/archives': typeof ArchivesRoute
+  '/cognition': typeof CognitionRoute
+  '/history': typeof HistoryRoute
+  '/mapping': typeof MappingRoute
+  '/sanctum': typeof SanctumRoute
+  '/system': typeof SystemRoute
+  '/terminal': typeof TerminalRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/archives'
+    | '/cognition'
+    | '/history'
+    | '/mapping'
+    | '/sanctum'
+    | '/system'
+    | '/terminal'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/archives'
+    | '/cognition'
+    | '/history'
+    | '/mapping'
+    | '/sanctum'
+    | '/system'
+    | '/terminal'
+  id:
+    | '__root__'
+    | '/'
+    | '/archives'
+    | '/cognition'
+    | '/history'
+    | '/mapping'
+    | '/sanctum'
+    | '/system'
+    | '/terminal'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ArchivesRoute: typeof ArchivesRoute
+  CognitionRoute: typeof CognitionRoute
+  HistoryRoute: typeof HistoryRoute
+  MappingRoute: typeof MappingRoute
+  SanctumRoute: typeof SanctumRoute
+  SystemRoute: typeof SystemRoute
+  TerminalRoute: typeof TerminalRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +143,67 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/archives': {
+      id: '/archives'
+      path: '/archives'
+      fullPath: '/archives'
+      preLoaderRoute: typeof ArchivesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cognition': {
+      id: '/cognition'
+      path: '/cognition'
+      fullPath: '/cognition'
+      preLoaderRoute: typeof CognitionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/history': {
+      id: '/history'
+      path: '/history'
+      fullPath: '/history'
+      preLoaderRoute: typeof HistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapping': {
+      id: '/mapping'
+      path: '/mapping'
+      fullPath: '/mapping'
+      preLoaderRoute: typeof MappingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sanctum': {
+      id: '/sanctum'
+      path: '/sanctum'
+      fullPath: '/sanctum'
+      preLoaderRoute: typeof SanctumRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/system': {
+      id: '/system'
+      path: '/system'
+      fullPath: '/system'
+      preLoaderRoute: typeof SystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminal': {
+      id: '/terminal'
+      path: '/terminal'
+      fullPath: '/terminal'
+      preLoaderRoute: typeof TerminalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ArchivesRoute: ArchivesRoute,
+  CognitionRoute: CognitionRoute,
+  HistoryRoute: HistoryRoute,
+  MappingRoute: MappingRoute,
+  SanctumRoute: SanctumRoute,
+  SystemRoute: SystemRoute,
+  TerminalRoute: TerminalRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

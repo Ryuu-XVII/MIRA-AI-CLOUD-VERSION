@@ -30,8 +30,8 @@ export function LoginScreen() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-black text-white bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-black to-black">
-      <Card className="w-[400px] border-blue-500/20 bg-black/50 backdrop-blur-xl">
+    <div className="flex items-center justify-center min-h-screen bg-black text-white bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-blue-900/20 via-black to-black">
+      <Card className="w-100 border-blue-500/20 bg-black/50 backdrop-blur-xl">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center mb-4">
             <Cpu className="w-6 h-6 text-blue-400" />

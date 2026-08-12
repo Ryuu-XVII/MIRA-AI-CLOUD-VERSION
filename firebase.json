@@ -3,7 +3,7 @@
     "rules": "firestore.rules"
   },
   "hosting": {
-    "public": "flutter_app/build/web",
+    "public": ".output/public",
     "ignore": [
       "firebase.json",
       "**/.*",
