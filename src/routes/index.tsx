@@ -2,25 +2,25 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Send, Sparkles, Mic, MicOff, User, Bot, Volume2 } from "lucide-react";
 import { useState } from "react";
-import { Shell } from "@/components/mira/Shell";
-import { SacredCore } from "@/components/mira/SacredCore";
-import { Counter, Meter, Pane, Reveal } from "@/components/mira/primitives";
-import { useMiraAI, Msg } from "@/hooks/useMiraAI";
+import { Shell } from "@/components/luna/Shell";
+import { SacredCore } from "@/components/luna/SacredCore";
+import { Counter, Meter, Pane, Reveal } from "@/components/luna/primitives";
+import { useLunaAI, Msg } from "@/hooks/useLunaAI";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mira · Lord of Wisdom" },
+      { title: "Luna · Lord of Wisdom" },
       {
         name: "description",
         content:
-          "Mira's Insight core: live cognition stream, query matrix, and real-time synthesis from Gemini.",
+          "Luna's Insight core: live cognition stream, query matrix, and real-time synthesis from Gemini.",
       },
-      { property: "og:title", content: "Mira · Lord of Wisdom" },
+      { property: "og:title", content: "Luna · Lord of Wisdom" },
       {
         property: "og:description",
-        content: "Live cognition stream, query matrix, and real-time synthesis inside Mira.",
+        content: "Live cognition stream, query matrix, and real-time synthesis inside Luna.",
       },
     ],
   }),
@@ -32,7 +32,7 @@ function InsightPage() {
   const [query, setQuery] = useState("");
   const { user } = useAuth();
 
-  const { isListening, isProcessing, quota, toggleListen, handleMasterInput } = useMiraAI(
+  const { isListening, isProcessing, quota, toggleListen, handleMasterInput } = useLunaAI(
     (newMsgs) => {
       setMessages((prev) => [...prev, ...newMsgs]);
     },
@@ -81,7 +81,7 @@ function InsightPage() {
                       >
                         <div className="flex items-center gap-2">
                           <span className="rune text-[0.6rem] text-muted-foreground">
-                            {m.from === "sage" ? "MIRA" : "MASTER"}
+                            {m.from === "sage" ? "LUNA" : "MASTER"}
                           </span>
                           <span className="rune text-[0.6rem] text-primary">
                             {m.from === "sage" ? "Analysis" : "Query"}
@@ -111,7 +111,7 @@ function InsightPage() {
           <Reveal delay={0.1}>
             <div className="flex h-full flex-col items-center justify-between gap-8">
               <Pane className="flex w-full flex-col items-center py-10" interactive={false}>
-                <p className="rune text-primary">Mira · Lord of Wisdom</p>
+                <p className="rune text-primary">Luna · Lord of Wisdom</p>
                 <h1 className="display mt-2 text-center text-3xl text-foreground md:text-4xl">
                   Divine Logic
                 </h1>
@@ -146,7 +146,7 @@ function InsightPage() {
                   <input
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder={isListening ? "Listening to Master's voice..." : "Ask Mira to derive…"}
+                    placeholder={isListening ? "Listening to Master's voice..." : "Ask Luna to derive…"}
                     className="w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground/70 focus:outline-none"
                   />
                   {query.length === 0 && !isListening && <span className="animate-caret text-primary">▌</span>}

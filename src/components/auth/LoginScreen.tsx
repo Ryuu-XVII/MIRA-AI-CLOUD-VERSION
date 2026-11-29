@@ -36,7 +36,7 @@ export function LoginScreen() {
           <div className="mx-auto w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center mb-4">
             <Cpu className="w-6 h-6 text-blue-400" />
           </div>
-          <CardTitle className="text-2xl font-bold tracking-tight text-white">Project MIRA</CardTitle>
+          <CardTitle className="text-2xl font-bold tracking-tight text-white">Project LUNA</CardTitle>
           <CardDescription className="text-blue-200/60">Authenticate to access persistent memory</CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">

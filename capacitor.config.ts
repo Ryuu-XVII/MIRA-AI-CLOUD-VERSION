@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.ryuuxvii.mira',
-  appName: 'MiraApp',
+  appName: 'LunaApp',
   webDir: '.output/public'
 };
 

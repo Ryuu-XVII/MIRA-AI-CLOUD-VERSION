@@ -1,0 +1,351 @@
+:root {
+  color: #f5eadf;
+  background: #12101b;
+  font-family: system-ui, sans-serif;
+  color-scheme: dark;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+.model-input {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+.model-input:focus-within {
+  outline: 2px solid #d8aeff;
+  outline-offset: 3px;
+}
+
+.preview {
+  width: min(1150px, calc(100% - 64px));
+  margin: auto;
+  padding: 30px 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.19em;
+  font-weight: 700;
+  font-size: 13px;
+}
+.brand svg {
+  color: #e5b974;
+}
+.brand span {
+  margin-left: auto;
+  color: #b5a8c5;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  font-weight: 400;
+}
+.preview-grid {
+  display: grid;
+  grid-template-columns: 0.93fr 1.07fr;
+  min-height: 620px;
+  margin: 24px 0 20px;
+  border: 1px solid #43374d;
+}
+.intro {
+  align-self: center;
+  padding: clamp(28px, 5vw, 76px);
+}
+.eyebrow {
+  color: #e5b974;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 600;
+}
+h1 {
+  font:
+    400 clamp(55px, 7vw, 108px)/0.92 Georgia,
+    serif;
+  letter-spacing: -0.065em;
+  margin: 20px 0 25px;
+}
+.description {
+  max-width: 32ch;
+  color: #c8bbc9;
+  line-height: 1.55;
+  font-size: 15px;
+}
+.poses,
+.preview-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 29px;
+}
+.poses button,
+.preview-tools button,
+.composer button,
+.primary {
+  border: 1px solid #655271;
+  color: #eee3f0;
+  background: #251d32;
+  padding: 8px 11px;
+  border-radius: 5px;
+}
+.poses button[aria-pressed="true"],
+.preview-tools button[aria-pressed="true"],
+.primary {
+  border-color: #deb47a;
+  color: #292033;
+  background: #e5bf89;
+}
+.preview-tools {
+  margin: 0 0 22px;
+}
+.preview-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #c8bbc9;
+  margin: 12px 0 22px;
+}
+.toggle input {
+  accent-color: #e5b974;
+}
+.stage {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  background: radial-gradient(ellipse at 52% 42%, #36284b 0%, #221a31 52%, #15121d 100%);
+}
+.stage footer {
+  border-top: 1px solid #43374d;
+  min-height: 50px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #d2bacd;
+  font-size: 12px;
+}
+.stage footer span {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.model-input,
+.console-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e5bf89;
+  text-decoration: none;
+}
+.model-input {
+  position: relative;
+  overflow: hidden;
+}
+.model-input input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.console-link {
+  font-size: 13px;
+}
+.scene {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.preview .scene canvas {
+  inset: 22px 13px 9px;
+  width: calc(100% - 26px);
+  height: calc(100% - 31px);
+}
+.caption,
+.scene-status,
+.graphics-error {
+  position: absolute;
+  inset: auto 8px 12px;
+  margin: 0 auto;
+  max-width: 32ch;
+  color: #fff2ef;
+  background: #181226ef;
+  border-radius: 8px;
+  padding: 8px 12px;
+  text-align: center;
+  line-height: 1.3;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.caption {
+  max-height: 7em;
+  overflow: hidden;
+}
+.scene-status {
+  inset: 10px 10px auto;
+  width: max-content;
+}
+.controls {
+  display: grid;
+  gap: 8px;
+  max-width: 315px;
+}
+.activity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #c8bbc9;
+}
+.activity span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #9d83b6;
+}
+.activity span[data-active="true"] {
+  background: #e5b974;
+}
+.composer {
+  display: flex;
+  gap: 5px;
+}
+.controls input {
+  min-width: 0;
+  padding: 8px;
+  flex: 1;
+  width: 100%;
+  border-radius: 5px;
+  border: 1px solid #655271;
+  background: #181323;
+  color: #f5eadf;
+  font-size: 13px;
+}
+.composer button {
+  display: grid;
+  place-items: center;
+}
+.text-button {
+  justify-self: start;
+  color: #e5bf89;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+}
+.error,
+.note {
+  margin: 0;
+  font-size: 12px;
+}
+.error {
+  color: #ffb6c5;
+}
+.note {
+  color: #c8bbc9;
+}
+
+.desktop,
+.desktop body {
+  background: transparent;
+  overflow: hidden;
+}
+.desktop #root,
+.overlay {
+  width: 100vw;
+  height: 100vh;
+}
+.overlay .scene {
+  position: absolute;
+  inset: 0;
+}
+.native-controls {
+  position: absolute;
+  inset: 7px 7px auto;
+  background: #141810f5;
+  padding: 9px;
+  border: 1px solid #52613d;
+  border-radius: 5px;
+}
+.native-controls header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 9px;
+  cursor: move;
+  user-select: none;
+  color: #dcfa78;
+  font-size: 12px;
+}
+.native-model {
+  display: flex;
+  gap: 9px;
+  margin-top: 9px;
+  font-size: 12px;
+}
+.native-controls .poses {
+  margin-top: 9px;
+}
+.native-controls .poses button {
+  padding: 4px 7px;
+  font-size: 12px;
+}
+.motion-fps {
+  margin: 8px 0 0;
+  color: #a2aa97;
+  font-size: 11px;
+}
+.native-controls :is(.composer input, .poses button, .composer button) {
+  background: #1e2518;
+  border-color: #475439;
+}
+.native-controls :is(.primary, .poses button[aria-pressed="true"]) {
+  background: #dcfa78;
+  border-color: #dcfa78;
+  color: #161b0d;
+}
+.native-controls :is(.text-button, .model-input) {
+  color: #dcfa78;
+}
+
+@media (max-width: 760px) {
+  .preview {
+    width: calc(100% - 30px);
+  }
+  .preview-grid {
+    grid-template-columns: 1fr;
+  }
+  .stage {
+    min-height: min(115vw, 520px);
+    grid-row: 1;
+  }
+}

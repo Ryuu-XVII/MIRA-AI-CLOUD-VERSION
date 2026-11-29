@@ -1,6 +1,6 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "MIRA AI",
+  "productName": "LUNA AI",
   "version": "1.0.0",
   "identifier": "com.adnaan.mira",
   "build": {
@@ -11,7 +11,7 @@
   "app": {
     "windows": [
       {
-        "title": "MIRA Core",
+        "title": "LUNA Core",
         "width": 800,
         "height": 600,
         "resizable": true,

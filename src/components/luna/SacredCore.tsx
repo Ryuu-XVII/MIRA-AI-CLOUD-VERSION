@@ -1,8 +1,8 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-/** The Mira sigil: nested seed-of-life geometry with an infinity glyph core. */
-export function MiraSigil({ className }: { className?: string }) {
+/** The Luna sigil: nested seed-of-life geometry with an infinity glyph core. */
+export function LunaSigil({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" className={className} fill="none" aria-hidden>
       <circle cx="32" cy="32" r="29" stroke="currentColor" strokeOpacity="0.45" />

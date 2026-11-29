@@ -1,24 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Shell } from "@/components/mira/Shell";
-import { Meter, PageHeading, Pane, Reveal } from "@/components/mira/primitives";
-import { useMiraAI, Msg } from "@/hooks/useMiraAI";
+import { Shell } from "@/components/luna/Shell";
+import { Meter, PageHeading, Pane, Reveal } from "@/components/luna/primitives";
+import { useLunaAI, Msg } from "@/hooks/useLunaAI";
 
 export const Route = createFileRoute("/mapping")({
   head: () => ({
     meta: [
-      { title: "Mira — Ontological Topology" },
-      { name: "description", content: "Explore Mira's neural mapping and node resonance." },
-      { property: "og:title", content: "Mira — Ontological Topology" },
-      { property: "og:description", content: "Explore Mira's neural mapping and node resonance." },
+      { title: "Luna — Ontological Topology" },
+      { name: "description", content: "Explore Luna's neural mapping and node resonance." },
+      { property: "og:title", content: "Luna — Ontological Topology" },
+      { property: "og:description", content: "Explore Luna's neural mapping and node resonance." },
     ],
   }),
   component: MappingPage,
 });
 
 const systemNodes = [
-  { id: "core", label: "Mira Sacred Core", x: 50, y: 50, size: 8, kind: "Core" },
+  { id: "core", label: "Luna Sacred Core", x: 50, y: 50, size: 8, kind: "Core" },
   { id: "gemini", label: "Gemini 3.5 LLM", x: 28, y: 30, size: 6, kind: "Engine" },
   { id: "firebase", label: "Firestore DB", x: 72, y: 32, size: 6, kind: "Storage" },
   { id: "elevenlabs", label: "ElevenLabs Voice", x: 70, y: 68, size: 5, kind: "Audio" },
@@ -38,7 +38,7 @@ function MappingPage() {
   const [selected, setSelected] = useState<string>("core");
   const [messages, setMessages] = useState<Msg[]>([]);
 
-  // Removed useMiraAI duplicate instance
+  // Removed useLunaAI duplicate instance
 
   const activeNode = systemNodes.find((n) => n.id === selected) || systemNodes[0];
 
@@ -48,7 +48,7 @@ function MappingPage() {
         <PageHeading
           eyebrow="System Topology"
           title="Ontological Mapping"
-          blurb="Visual topology of Mira's core architectural modules and their live network links."
+          blurb="Visual topology of Luna's core architectural modules and their live network links."
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,2fr)_minmax(0,1fr)]">

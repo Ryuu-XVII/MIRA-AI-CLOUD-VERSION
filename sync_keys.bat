@@ -1,7 +1,7 @@
 @echo off
-title MIRA AI - Cloud Sync Setup Tool
+title LUNA AI - Cloud Sync Setup Tool
 echo ==================================================
-echo  Starting MIRA AI Cloud Sync Setup...
+echo  Starting LUNA AI Cloud Sync Setup...
 echo ==================================================
 echo.
 cd flutter_app

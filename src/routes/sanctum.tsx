@@ -1,18 +1,18 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Lock, Key, ShieldCheck, UserCheck } from "lucide-react";
-import { Shell } from "@/components/mira/Shell";
-import { PageHeading, Pane, Reveal } from "@/components/mira/primitives";
-import { SacredCore } from "@/components/mira/SacredCore";
+import { Shell } from "@/components/luna/Shell";
+import { PageHeading, Pane, Reveal } from "@/components/luna/primitives";
+import { SacredCore } from "@/components/luna/SacredCore";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/sanctum")({
   head: () => ({
     meta: [
-      { title: "Mira — Sanctum" },
-      { name: "description", content: "Mira's cryptographic sanctum & live user security status." },
-      { property: "og:title", content: "Mira — Sanctum" },
-      { property: "og:description", content: "Mira's cryptographic sanctum & live user security status." },
+      { title: "Luna — Sanctum" },
+      { name: "description", content: "Luna's cryptographic sanctum & live user security status." },
+      { property: "og:title", content: "Luna — Sanctum" },
+      { property: "og:description", content: "Luna's cryptographic sanctum & live user security status." },
     ],
   }),
   component: SanctumPage,

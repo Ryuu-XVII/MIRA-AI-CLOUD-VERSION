@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { useState } from "react";
-import { Shell } from "@/components/mira/Shell";
-import { PageHeading, Pane, Reveal } from "@/components/mira/primitives";
+import { Shell } from "@/components/luna/Shell";
+import { PageHeading, Pane, Reveal } from "@/components/luna/primitives";
 
 export const Route = createFileRoute("/system")({
   head: () => ({
     meta: [
-      { title: "Mira — System Cognition" },
-      { name: "description", content: "Tune Mira's perception range, logic depth, and processing priority." },
-      { property: "og:title", content: "Mira — System Cognition" },
-      { property: "og:description", content: "Tune Mira's perception range, logic depth, and processing priority." },
+      { title: "Luna — System Cognition" },
+      { name: "description", content: "Tune Luna's perception range, logic depth, and processing priority." },
+      { property: "og:title", content: "Luna — System Cognition" },
+      { property: "og:description", content: "Tune Luna's perception range, logic depth, and processing priority." },
     ],
   }),
   component: SystemPage,
@@ -28,7 +28,7 @@ function SystemPage() {
         <PageHeading
           eyebrow="Configuration Rite"
           title="System Cognition"
-          blurb="Adjust how widely Mira perceives, how deeply she reasons, and how hard she pushes Gemini 3.5."
+          blurb="Adjust how widely Luna perceives, how deeply she reasons, and how hard she pushes Gemini 3.5."
         />
 
         <Reveal delay={0.1}>

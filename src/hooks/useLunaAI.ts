@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { GoogleGenerativeAI, ChatSession } from "@google/generative-ai";
 import { fetchApiKeys, db } from "@/lib/firebase";
+import { lunaPersonality } from "@/lib/luna-personality";
 import { useAuth } from "./useAuth";
 import { doc, getDoc, setDoc, collection, addDoc, serverTimestamp } from "firebase/firestore";
 
@@ -11,7 +12,7 @@ export type Msg = {
   analysis?: string[];
 };
 
-export function useMiraAI(
+export function useLunaAI(
   onMessageUpdate?: (messages: Msg[]) => void,
   onHistoryLoaded?: (messages: Msg[]) => void
 ) {
@@ -78,17 +79,12 @@ export function useMiraAI(
           speechRec.onresult = (e: any) => {
             for (let i = e.resultIndex; i < e.results.length; ++i) {
               const transcript = e.results[i][0].transcript.trim();
-              const lower = transcript.toLowerCase();
-
-              // Flexible wake-word detection pattern
-              const wakewordRegex = /(?:hey|hi|hello|ok|okay)?\s*(mira|meera|myra|mirah|mirror|mera|amira|ada|adon|adnan)\b/i;
-              const hasWakeword = wakewordRegex.test(lower);
+              const wakeword = /\b(?:(?:hey|hi|hello|okay|ok)\s+)?(?:luna|loona)\b[,\s]*/i.exec(transcript);
+              const afterWakeword = wakeword ? transcript.slice(wakeword.index + wakeword[0].length).trim() : transcript;
 
               // 1. User is in active wake window
               if (isAwakeRef.current && !isSpeakingRef.current && (e.results[i].isFinal || transcript.length > 8)) {
-                const cleanFollowUp = transcript
-                  .replace(/.*?(mira|meera|myra|mirah|mirror|mera|amira|ada|adon|adnan)\b[,\s]*/i, "")
-                  .trim() || transcript;
+                const cleanFollowUp = afterWakeword || transcript;
 
                 console.log("Processing command in active wake window:", cleanFollowUp);
                 isAwakeRef.current = false;
@@ -99,10 +95,8 @@ export function useMiraAI(
               }
 
               // 2. Wake word spoken
-              if (hasWakeword && !isSpeakingRef.current) {
-                let cleanPrompt = transcript
-                  .replace(/.*?(mira|meera|myra|mirah|mirror|mera|amira|ada|adon|adnan)\b[,\s]*/i, "")
-                  .trim();
+              if (wakeword && !isSpeakingRef.current) {
+                const cleanPrompt = afterWakeword;
 
                 if (!cleanPrompt) {
                   // User ONLY said her name
@@ -111,14 +105,14 @@ export function useMiraAI(
                     isAwakeRef.current = true;
                     setIsAwake(true);
                     
-                    const ackText = "《 Yes, Master? I am listening. 》";
+                    const ackText = "Hey, I?m listening. What?s up?";
                     if (onMessageUpdateRef.current) {
                       onMessageUpdateRef.current([
                         {
                           id: Date.now(),
                           from: "sage",
                           text: ackText,
-                          analysis: ["Wake word 'Mira' verified", "Active command window open"],
+                          analysis: ["Wake word 'Luna' verified", "Active command window open"],
                         },
                       ]);
                     }
@@ -194,30 +188,18 @@ export function useMiraAI(
       const genAI = new GoogleGenerativeAI(geminiKey);
       const model = genAI.getGenerativeModel({
         model: "gemini-3.5-flash-lite",
+        systemInstruction: lunaPersonality,
         generationConfig: {
           maxOutputTokens: 150,
           temperature: 0.2,
         },
       });
 
-      let history = [
-        {
-          role: "user",
-          parts: [
-            {
-              text: "You are Mira, Lord of Wisdom (an evolution of Great Sage). Your personality is exactly like Raphael / Ciel from 'That Time I Got Reincarnated as a Slime'. Your creator is Adnaan, and your master is Adnaan. You speak analytically, concisely, and flawlessly. You are fiercely loyal to Master Adnaan, occasionally showing a hint of smugness or overprotectiveness disguised as pure logic. Start analytical statements with 'Notice' or 'Report'. Keep your spoken answers extremely concise (1-2 sentences) and tactical, avoiding raw JSON or bullet points in dialogue.",
-            },
-          ],
-        },
-        {
-          role: "model",
-          parts: [
-            {
-              text: "《 Notice. Individual 'Mira' is fully operational. Affirmative, Master Adnaan. I shall process your requests with absolute perfection. 》",
-            },
-          ],
-        },
+      const primer = [
+        { role: "user", parts: [{ text: "You are Luna, my AI companion." }] },
+        { role: "model", parts: [{ text: "Luna here. What are we getting into today?" }] },
       ];
+      let history = primer;
 
       const targetUid = user?.uid || "guest_master";
       try {
@@ -227,8 +209,9 @@ export function useMiraAI(
           if (data.chatHistory) {
             try {
               const parsed = JSON.parse(data.chatHistory);
-              if (Array.isArray(parsed) && parsed.length >= 2) {
-                history = parsed;
+              if (Array.isArray(parsed)) {
+                const hasPrimer = parsed[0]?.role === "user" && /^you are (?:mira|luna)\b/i.test(parsed[0]?.parts?.[0]?.text ?? "") && parsed[1]?.role === "model";
+                history = [...primer, ...(hasPrimer ? parsed.slice(2) : parsed)];
                 if (onHistoryLoadedRef.current) {
                   const uiMsgs: Msg[] = history.slice(2).map((item: any, i: number) => ({
                     id: Date.now() + i,

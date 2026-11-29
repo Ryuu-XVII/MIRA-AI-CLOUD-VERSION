@@ -1,17 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
-import { Shell } from "@/components/mira/Shell";
-import { PageHeading, Pane, Reveal, Typewriter } from "@/components/mira/primitives";
-import { useMiraAI, Msg } from "@/hooks/useMiraAI";
+import { Shell } from "@/components/luna/Shell";
+import { PageHeading, Pane, Reveal, Typewriter } from "@/components/luna/primitives";
+import { useLunaAI, Msg } from "@/hooks/useLunaAI";
 import { useState } from "react";
 
 export const Route = createFileRoute("/cognition")({
   head: () => ({
     meta: [
-      { title: "Mira — Cognition" },
-      { name: "description", content: "Watch Mira reason: thought chains, inference branches, and live synthesis." },
-      { property: "og:title", content: "Mira — Cognition" },
-      { property: "og:description", content: "Thought chains, inference branches, and live synthesis inside Mira." },
+      { title: "Luna — Cognition" },
+      { name: "description", content: "Watch Luna reason: thought chains, inference branches, and live synthesis." },
+      { property: "og:title", content: "Luna — Cognition" },
+      { property: "og:description", content: "Thought chains, inference branches, and live synthesis inside Luna." },
     ],
   }),
   component: CognitionPage,
@@ -20,7 +20,7 @@ export const Route = createFileRoute("/cognition")({
 function CognitionPage() {
   const [messages, setMessages] = useState<Msg[]>([]);
 
-  // Removed useMiraAI duplicate instance
+  // Removed useLunaAI duplicate instance
 
   const lastSageMessage = [...messages].reverse().find((m) => m.from === "sage");
 
@@ -30,7 +30,7 @@ function CognitionPage() {
         <PageHeading
           eyebrow="Reasoning Field"
           title="Cognition"
-          blurb="Every inference Mira makes is visible: the framing, the recall, the contradiction, and the resolution."
+          blurb="Every inference Luna makes is visible: the framing, the recall, the contradiction, and the resolution."
         />
 
         <Reveal delay={0.15} className="mt-12">

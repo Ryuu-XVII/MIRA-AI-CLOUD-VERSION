@@ -1,7 +1,7 @@
 @echo off
-title MIRA Core Console — Flutter Desktop Launcher
+title LUNA Core Console — Flutter Desktop Launcher
 echo ========================================
-echo  MIRA Core - System Startup (Flutter Native)
+echo  LUNA Core - System Startup (Flutter Native)
 echo ========================================
 echo.
 
@@ -10,7 +10,7 @@ echo [1/3] Checking .env configuration...
 set CLOUD_MODE=0
 
 if not exist ".env" (
-    echo [INFO] .env file is missing. Launching MIRA in Cloud Sync Mode.
+    echo [INFO] .env file is missing. Launching LUNA in Cloud Sync Mode.
     set CLOUD_MODE=1
 ) else (
     REM Load .env values
@@ -20,7 +20,7 @@ if not exist ".env" (
 )
 
 if "%GEMINI_API_KEY%"=="" (
-    echo [INFO] No local API keys found in .env. Launching MIRA in Cloud Sync Mode.
+    echo [INFO] No local API keys found in .env. Launching LUNA in Cloud Sync Mode.
     set CLOUD_MODE=1
 )
 
@@ -51,7 +51,7 @@ if not exist "%FLUTTER_PATH%" (
 
 echo.
 REM Step 3: Run the Flutter app natively on Windows
-echo [3/3] Launching Native MIRA Core Console...
+echo [3/3] Launching Native LUNA Core Console...
 echo.
 cd flutter_app
 

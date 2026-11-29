@@ -1,0 +1,26 @@
+{
+  "build": {
+    "beforeDevCommand": "npm run companion:dev",
+    "devUrl": "http://127.0.0.1:5174",
+    "beforeBuildCommand": "npm run companion:build",
+    "frontendDist": "../dist-companion"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "LUNA Core",
+        "url": "index.html",
+        "useHttpsScheme": true,
+        "width": 1260,
+        "height": 820,
+        "minWidth": 670,
+        "minHeight": 560
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self' blob: data: ipc: http://ipc.localhost https://ipc.localhost http://127.0.0.1:5175; object-src 'none'; base-uri 'none'"
+    }
+  },
+  "bundle": { "targets": ["nsis"] }
+}

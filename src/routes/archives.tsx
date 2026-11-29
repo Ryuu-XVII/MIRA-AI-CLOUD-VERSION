@@ -2,16 +2,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { Shell } from "@/components/mira/Shell";
-import { Chip, PageHeading, Pane, Reveal } from "@/components/mira/primitives";
-import { useMiraAI, Msg } from "@/hooks/useMiraAI";
+import { Shell } from "@/components/luna/Shell";
+import { Chip, PageHeading, Pane, Reveal } from "@/components/luna/primitives";
+import { useLunaAI, Msg } from "@/hooks/useLunaAI";
 
 export const Route = createFileRoute("/archives")({
   head: () => ({
     meta: [
-      { title: "Mira — Wisdom Records" },
+      { title: "Luna — Wisdom Records" },
       { name: "description", content: "Browse stored conversation fragments and analysis records." },
-      { property: "og:title", content: "Mira — Wisdom Records" },
+      { property: "og:title", content: "Luna — Wisdom Records" },
       { property: "og:description", content: "Browse stored conversation fragments and analysis records." },
     ],
   }),
@@ -22,7 +22,7 @@ function ArchivesPage() {
   const [q, setQ] = useState("");
   const [messages, setMessages] = useState<Msg[]>([]);
 
-  // Removed useMiraAI duplicate instance
+  // Removed useLunaAI duplicate instance
 
   const filtered = useMemo(() => {
     return messages.filter((m) =>

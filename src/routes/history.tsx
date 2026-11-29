@@ -1,19 +1,19 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Shell } from "@/components/mira/Shell";
-import { Chip, PageHeading, Pane, Reveal } from "@/components/mira/primitives";
+import { Shell } from "@/components/luna/Shell";
+import { Chip, PageHeading, Pane, Reveal } from "@/components/luna/primitives";
 import { useState, useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { db } from "@/lib/firebase";
 import { collection, getDocs, getDoc, doc } from "firebase/firestore";
-import { Msg } from "@/hooks/useMiraAI";
+import { Msg } from "@/hooks/useLunaAI";
 
 export const Route = createFileRoute("/history")({
   head: () => ({
     meta: [
-      { title: "Mira — Cognitive History" },
-      { name: "description", content: "The chronicle of Master's interactions with Mira stored in Firestore." },
-      { property: "og:title", content: "Mira — Cognitive History" },
-      { property: "og:description", content: "The chronicle of Master's interactions with Mira stored in Firestore." },
+      { title: "Luna — Cognitive History" },
+      { name: "description", content: "The chronicle of Master's interactions with Luna stored in Firestore." },
+      { property: "og:title", content: "Luna — Cognitive History" },
+      { property: "og:description", content: "The chronicle of Master's interactions with Luna stored in Firestore." },
     ],
   }),
   component: HistoryPage,
@@ -82,7 +82,7 @@ function HistoryPage() {
         <PageHeading
           eyebrow="Firestore Record Log"
           title="Cognitive History"
-          blurb="Every interaction recorded between Master and Mira, preserved across sessions."
+          blurb="Every interaction recorded between Master and Luna, preserved across sessions."
         />
 
         <div className="relative mt-14 pl-8 md:pl-0">
@@ -112,7 +112,7 @@ function HistoryPage() {
                     <span className="bloom absolute -left-[26px] top-6 size-2.5 rounded-full bg-primary md:left-1/2 md:-translate-x-1/2" />
                     <div className="md:w-1/2 md:px-8">
                       <Pane>
-                        <p className="rune text-primary">{m.from === "sage" ? "MIRA SAGE" : "MASTER"}</p>
+                        <p className="rune text-primary">{m.from === "sage" ? "LUNA SAGE" : "MASTER"}</p>
                         <p className="mt-3 text-sm leading-relaxed text-secondary/90">{m.text}</p>
                         {m.analysis && (
                           <div className="mt-4 space-y-1 rounded-lg border border-border/50 bg-surface-lowest/60 p-3">

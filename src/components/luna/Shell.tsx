@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Ambient } from "./Ambient";
-import { MiraSigil } from "./SacredCore";
+import { LunaSigil } from "./SacredCore";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/hooks/useAuth";
 import { auth } from "@/lib/firebase";
@@ -60,11 +60,11 @@ export function Shell({ children, onSearch }: { children: ReactNode; onSearch?: 
       >
         <div className="flex items-center gap-3 px-6 py-7">
           <span className="relative grid size-10 place-items-center">
-            <MiraSigil className="animate-spin-slow absolute inset-0 text-primary/70" />
+            <LunaSigil className="animate-spin-slow absolute inset-0 text-primary/70" />
             <span className="display text-bloom text-lg text-primary">M</span>
           </span>
           <div>
-            <p className="display text-lg leading-none text-foreground">Mira</p>
+            <p className="display text-lg leading-none text-foreground">Luna</p>
             <p className="rune mt-1 text-[0.6rem] text-muted-foreground">Lord of Wisdom</p>
           </div>
         </div>
